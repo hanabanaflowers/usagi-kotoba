@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>今日のうさぎことば</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    color: #4b4b45;
+    font-family: "Tsukushi A Round Gothic", "筑紫A丸ゴシック", "Hiragino Maru Gothic ProN", "Yu Gothic", sans-serif;
+  }
+  .app {
+    width: min(100%, 760px);
+    margin: 0 auto;
+    padding: 24px 16px 34px;
+    text-align: center;
+  }
+  .eyebrow {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 12px;
+    letter-spacing: .16em;
+    color: #858578;
+    margin-bottom: 8px;
+  }
+  h1 {
+    margin: 0;
+    font-family: "Tsukushi A Round Gothic", "筑紫A丸ゴシック", "Hiragino Maru Gothic ProN", "Yu Gothic", sans-serif;
+    font-size: clamp(27px, 6vw, 42px);
+    font-weight: 500;
+    letter-spacing: .05em;
+  }
+  .lead {
+    margin: 12px auto 22px;
+    max-width: 520px;
+    font-size: 14px;
+    line-height: 1.9;
+    color: #77776e;
+  }
+  .card {
+    min-height: 360px;
+    padding: 38px 26px 30px;
+    background: rgba(255,255,255,.97);
+    border: 1px solid #deded4;
+    border-radius: 22px;
+    box-shadow: 0 12px 34px rgba(80,80,65,.07);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: opacity .22s ease, transform .22s ease;
+  }
+  .card.changing {
+    opacity: .15;
+    transform: translateY(4px);
+  }
+  .rabbit-name {
+    font-size: 14px;
+    letter-spacing: .09em;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .rabbit-sub {
+    font-size: 11px;
+    color: #96968a;
+    margin-bottom: 27px;
+  }
+  .quote {
+    font-family: "Tsukushi A Round Gothic", "筑紫A丸ゴシック", "Hiragino Maru Gothic ProN", "Yu Gothic", sans-serif;
+    font-size: clamp(22px, 5vw, 32px);
+    line-height: 1.75;
+    letter-spacing: .04em;
+    max-width: 610px;
+    margin: 0 auto;
+  }
+  .theme {
+    margin-top: 25px;
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: #f4f4ef;
+    font-size: 11px;
+    letter-spacing: .06em;
+    color: #77776e;
+  }
+  .actions {
+    margin-top: 22px;
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  button, .source-link {
+    appearance: none;
+    border-radius: 999px;
+    padding: 12px 20px;
+    font-size: 13px;
+    letter-spacing: .04em;
+    cursor: pointer;
+    text-decoration: none;
+    transition: transform .15s ease, opacity .15s ease;
+  }
+  button:hover, .source-link:hover { transform: translateY(-1px); }
+  button:active { transform: translateY(0); }
+  .draw-btn {
+    border: 1px solid #61695e;
+    background: #61695e;
+    color: #fff;
+    min-width: 190px;
+  }
+  .again-btn {
+    border: 1px solid #bdbdb1;
+    background: #fff;
+    color: #5e5e56;
+  }
+  .source-link {
+    border: 1px solid #d4d4ca;
+    background: #fafaf7;
+    color: #77776e;
+  }
+  .source-wrap {
+    margin-top: 15px;
+    min-height: 20px;
+  }
+  .source-title {
+    display: block;
+    margin-top: 8px;
+    font-size: 10px;
+    line-height: 1.5;
+    color: #a0a095;
+    max-width: 560px;
+  }
+  .note {
+    margin-top: 18px;
+    font-size: 10px;
+    line-height: 1.7;
+    color: #aaa99f;
+  }
+  .hidden { display: none !important; }
+
+  @media (max-width: 520px) {
+    .app { padding: 18px 10px 24px; }
+    .card { min-height: 345px; padding: 32px 18px 26px; border-radius: 18px; }
+    .lead { font-size: 13px; }
+    button, .source-link { width: 100%; max-width: 300px; }
+  }
+</style>
+</head>
+<body>
+<div class="app" aria-label="今日のうさぎことば">
+  <h1>今日のうさぎことば</h1>
+  <p class="lead">今日はどのうさぎから言葉が届く？<br>ボタンを押して、今日の小さなことばをひとつ。</p>
+
+  <section class="card" id="card" aria-live="polite">
+    <div id="before">
+      <p class="quote" style="font-size:20px;color:#7f7f75;">今日のことばを、ひいてみよう。</p>
+      <div class="actions">
+        <button class="draw-btn" id="drawBtn" type="button">今日のことばをひく</button>
+      </div>
+    </div>
+
+    <div id="result" class="hidden">
+      <div class="rabbit-name" id="rabbitName"></div>
+      <div class="rabbit-sub" id="rabbitSub"></div>
+      <blockquote class="quote" id="quoteText"></blockquote>
+      <div class="theme" id="themeText"></div>
+
+      <div class="actions">
+        <button class="again-btn" id="againBtn" type="button">もうひとつ</button>
+        <a class="source-link" id="sourceLink" href="#" target="_blank" rel="noopener noreferrer">
+          このことばのもとになった記事
+        </a>
+      </div>
+      <div class="source-wrap">
+        <span class="source-title" id="sourceTitle"></span>
+      </div>
+    </div>
+  </section>
+
+  <div class="note">5種類のうさぎたちの物語から生まれた、今日の小さなことば。</div>
+</div>
+
+<script>
+const QUOTES = [{"id": "Q001", "rabbit": "ハナうさぎ", "quote": "今あるものだけでも、少し見方を変えるとやさしく整う。", "theme": "見方を変える", "sourceTitle": "① フラワーアレンジャーの「ハナうさぎ」", "sourceUrl": "https://note.com/hanabanaflowers/n/ndb9362e6a9bd", "tags": ["花", "見方", "整える"], "mood": "足りない気がする日"}, {"id": "Q002", "rabbit": "ハナうさぎ", "quote": "それぞれに、それぞれの美しさがある。", "theme": "美しさ", "sourceTitle": "① フラワーアレンジャーの「ハナうさぎ」", "sourceUrl": "https://note.com/hanabanaflowers/n/ndb9362e6a9bd", "tags": ["花", "個性", "美しさ"], "mood": "人と比べてしまう日"}, {"id": "Q003", "rabbit": "ハナうさぎ", "quote": "足す前に、いまある色とかたちを見てみよう。", "theme": "余白", "sourceTitle": "① フラワーアレンジャーの「ハナうさぎ」", "sourceUrl": "https://note.com/hanabanaflowers/n/ndb9362e6a9bd", "tags": ["余白", "観察", "花"], "mood": "何かを盛りすぎている日"}, {"id": "Q004", "rabbit": "ハナうさぎ", "quote": "特別なものを加えなくても、きれいはもうそこにある。", "theme": "そのまま", "sourceTitle": "① フラワーアレンジャーの「ハナうさぎ」", "sourceUrl": "https://note.com/hanabanaflowers/n/ndb9362e6a9bd", "tags": ["そのまま", "美しさ", "花"], "mood": "自信がほしい日"}, {"id": "Q005", "rabbit": "ハナうさぎ", "quote": "今日は、一輪だけ選んでみる。", "theme": "選ぶ", "sourceTitle": "今日の一輪挿し。 No.015｜ハナうさぎのお花のある暮らし", "sourceUrl": "https://note.com/hanabanaflowers/n/n2e4dc01d62ab", "tags": ["一輪", "選択", "シンプル"], "mood": "迷いが多い日"}, {"id": "Q006", "rabbit": "ハナうさぎ", "quote": "なんとなく違っても、それはそれでいい。", "theme": "受け入れる", "sourceTitle": "今日の一輪挿し。 No.015｜ハナうさぎのお花のある暮らし", "sourceUrl": "https://note.com/hanabanaflowers/n/n2e4dc01d62ab", "tags": ["違和感", "受容", "花"], "mood": "完璧にしたくなる日"}, {"id": "Q007", "rabbit": "ハナうさぎ", "quote": "すっと切って、すっといける。", "theme": "シンプル", "sourceTitle": "今日の一輪挿し。 No.015｜ハナうさぎのお花のある暮らし", "sourceUrl": "https://note.com/hanabanaflowers/n/n2e4dc01d62ab", "tags": ["シンプル", "行動", "一輪挿し"], "mood": "考えすぎている日"}, {"id": "Q008", "rabbit": "ハナうさぎ", "quote": "花の色を、今日はちゃんと見てみる。", "theme": "観察", "sourceTitle": "📖 この世界の住人図鑑｜編みぐるみの世界観", "sourceUrl": "https://note.com/hanabanaflowers/n/nc96fafa66676", "tags": ["色", "観察", "五感"], "mood": "忙しい日"}, {"id": "Q009", "rabbit": "ハナうさぎ", "quote": "組み合わせより先に、余白を見てみる。", "theme": "余白", "sourceTitle": "📖 この世界の住人図鑑｜編みぐるみの世界観", "sourceUrl": "https://note.com/hanabanaflowers/n/nc96fafa66676", "tags": ["余白", "デザイン", "見る"], "mood": "整えたい日"}, {"id": "Q010", "rabbit": "ハナうさぎ", "quote": "好きな花をひとつ、そばに置いてみよう。", "theme": "花のある暮らし", "sourceTitle": "うさぎたちと過ごす時間って、どんな感じ？", "sourceUrl": "https://note.com/hanabanaflowers/n/n81aec8389228", "tags": ["花", "暮らし", "癒し"], "mood": "気分を変えたい日"}, {"id": "Q011", "rabbit": "ハナうさぎ", "quote": "きれいと思った瞬間を、そのまま大切に。", "theme": "感性", "sourceTitle": "① フラワーアレンジャーの「ハナうさぎ」", "sourceUrl": "https://note.com/hanabanaflowers/n/ndb9362e6a9bd", "tags": ["感性", "美しさ", "今"], "mood": "小さな喜びがほしい日"}, {"id": "Q012", "rabbit": "ハナうさぎ", "quote": "足りないところより、もうあるものを見てみよう。", "theme": "充足", "sourceTitle": "① フラワーアレンジャーの「ハナうさぎ」", "sourceUrl": "https://note.com/hanabanaflowers/n/ndb9362e6a9bd", "tags": ["充足", "視点", "やさしさ"], "mood": "不足感がある日"}, {"id": "Q013", "rabbit": "ハナうさぎ", "quote": "一輪でも、景色はちゃんと変わる。", "theme": "小さな変化", "sourceTitle": "今日の一輪挿し。 No.015｜ハナうさぎのお花のある暮らし", "sourceUrl": "https://note.com/hanabanaflowers/n/n2e4dc01d62ab", "tags": ["一輪", "変化", "暮らし"], "mood": "少しだけ変えたい日"}, {"id": "Q014", "rabbit": "ハナうさぎ", "quote": "迷ったら、いちばん目が止まったものを。", "theme": "直感", "sourceTitle": "📖 この世界の住人図鑑｜編みぐるみの世界観", "sourceUrl": "https://note.com/hanabanaflowers/n/nc96fafa66676", "tags": ["直感", "選ぶ", "見る"], "mood": "決められない日"}, {"id": "Q015", "rabbit": "ハナうさぎ", "quote": "色と色のあいだにも、やさしい時間がある。", "theme": "調和", "sourceTitle": "① フラワーアレンジャーの「ハナうさぎ」", "sourceUrl": "https://note.com/hanabanaflowers/n/ndb9362e6a9bd", "tags": ["色", "調和", "余白"], "mood": "落ち着きたい日"}, {"id": "Q016", "rabbit": "ハナうさぎ", "quote": "花が疲れていたら、まず休ませてあげよう。", "theme": "いたわる", "sourceTitle": "今日の一輪挿し。 No.015｜ハナうさぎのお花のある暮らし", "sourceUrl": "https://note.com/hanabanaflowers/n/n2e4dc01d62ab", "tags": ["花", "休む", "ケア"], "mood": "自分も疲れている日"}, {"id": "Q017", "rabbit": "ハナうさぎ", "quote": "今日は『もっと』をひとつ減らしてみる。", "theme": "引き算", "sourceTitle": "① フラワーアレンジャーの「ハナうさぎ」", "sourceUrl": "https://note.com/hanabanaflowers/n/ndb9362e6a9bd", "tags": ["引き算", "余白", "整える"], "mood": "頑張りすぎの日"}, {"id": "Q018", "rabbit": "ハナうさぎ", "quote": "目の前のものを、別の角度から見てみよう。", "theme": "視点", "sourceTitle": "① フラワーアレンジャーの「ハナうさぎ」", "sourceUrl": "https://note.com/hanabanaflowers/n/ndb9362e6a9bd", "tags": ["視点", "発見", "花"], "mood": "行き詰まった日"}, {"id": "Q019", "rabbit": "ハナうさぎ", "quote": "一輪を選ぶ時間も、花のある暮らし。", "theme": "丁寧な暮らし", "sourceTitle": "今日の一輪挿し。 No.015｜ハナうさぎのお花のある暮らし", "sourceUrl": "https://note.com/hanabanaflowers/n/n2e4dc01d62ab", "tags": ["一輪", "丁寧", "暮らし"], "mood": "ゆっくりしたい日"}, {"id": "Q020", "rabbit": "ハナうさぎ", "quote": "今日のきれいを、ひとつ見つけよう。", "theme": "小さな美しさ", "sourceTitle": "📖 この世界の住人図鑑｜編みぐるみの世界観", "sourceUrl": "https://note.com/hanabanaflowers/n/nc96fafa66676", "tags": ["美しさ", "発見", "今日"], "mood": "どんな日にも"}, {"id": "Q021", "rabbit": "ガーデンうさぎ", "quote": "すぐに変わらなくても、土の中では何かが育っている。", "theme": "待つ", "sourceTitle": "② 庭師の「ガーデンうさぎ」", "sourceUrl": "https://note.com/hanabanaflowers/n/n27cb3e975b48", "tags": ["成長", "待つ", "植物"], "mood": "結果を急いでいる日"}, {"id": "Q022", "rabbit": "ガーデンうさぎ", "quote": "時間をかけて育つものほど、ちゃんと根を張っていく。", "theme": "成長", "sourceTitle": "② 庭師の「ガーデンうさぎ」", "sourceUrl": "https://note.com/hanabanaflowers/n/n27cb3e975b48", "tags": ["成長", "根", "時間"], "mood": "焦っている日"}, {"id": "Q023", "rabbit": "ガーデンうさぎ", "quote": "今日はひとつ、気になったものを見てみよう。", "theme": "観察", "sourceTitle": "春の庭で生まれた「ガーデンうさぎ」の記録｜４月１７日", "sourceUrl": "https://note.com/hanabanaflowers/n/n2d27ab4b7086", "tags": ["観察", "庭", "気づき"], "mood": "頭がいっぱいの日"}, {"id": "Q024", "rabbit": "ガーデンうさぎ", "quote": "細くても、ちゃんとそこにいる。", "theme": "存在", "sourceTitle": "春の庭で生まれた「ガーデンうさぎ」の記録｜４月１７日", "sourceUrl": "https://note.com/hanabanaflowers/n/n2d27ab4b7086", "tags": ["成長", "存在", "植物"], "mood": "自信がない日"}, {"id": "Q025", "rabbit": "ガーデンうさぎ", "quote": "少しだけ、落ち着く時間を。", "theme": "休息", "sourceTitle": "春の庭で生まれた「ガーデンうさぎ」の記録｜４月１７日", "sourceUrl": "https://note.com/hanabanaflowers/n/n2d27ab4b7086", "tags": ["休息", "庭", "苔"], "mood": "疲れた日"}, {"id": "Q026", "rabbit": "ガーデンうさぎ", "quote": "見守るだけの日があってもいい。", "theme": "見守る", "sourceTitle": "② 庭師の「ガーデンうさぎ」", "sourceUrl": "https://note.com/hanabanaflowers/n/n27cb3e975b48", "tags": ["見守る", "待つ", "植物"], "mood": "手を出しすぎそうな日"}, {"id": "Q027", "rabbit": "ガーデンうさぎ", "quote": "芽が出るかどうかは、まだわからない。だから面白い。", "theme": "好奇心", "sourceTitle": "切り花ニゲラの観察日記 [結果] 。", "sourceUrl": "https://note.com/hanabanaflowers/n/n6679604946e4", "tags": ["芽", "好奇心", "観察"], "mood": "先が見えない日"}, {"id": "Q028", "rabbit": "ガーデンうさぎ", "quote": "期待どおりじゃなくても、観察は続いていく。", "theme": "継続", "sourceTitle": "切り花ニゲラの観察日記 [結果] 。", "sourceUrl": "https://note.com/hanabanaflowers/n/n6679604946e4", "tags": ["継続", "観察", "失敗"], "mood": "うまくいかなかった日"}, {"id": "Q029", "rabbit": "ガーデンうさぎ", "quote": "何もなかった。それもひとつの結果。", "theme": "結果を受け入れる", "sourceTitle": "切り花ニゲラの観察日記 [結果] 。", "sourceUrl": "https://note.com/hanabanaflowers/n/n6679604946e4", "tags": ["結果", "受容", "実験"], "mood": "期待外れの日"}, {"id": "Q030", "rabbit": "ガーデンうさぎ", "quote": "それぞれ個性があって面白い。", "theme": "個性", "sourceTitle": "切り花ニゲラの観察日記 [結果] 。", "sourceUrl": "https://note.com/hanabanaflowers/n/n6679604946e4", "tags": ["個性", "植物", "観察"], "mood": "比べてしまう日"}, {"id": "Q031", "rabbit": "ガーデンうさぎ", "quote": "次は芽が出るかな。", "theme": "希望", "sourceTitle": "切り花ニゲラの観察日記 [結果] 。", "sourceUrl": "https://note.com/hanabanaflowers/n/n6679604946e4", "tags": ["希望", "芽", "次へ"], "mood": "もう一度試したい日"}, {"id": "Q032", "rabbit": "ガーデンうさぎ", "quote": "なんか気になる。その感覚を残しておこう。", "theme": "気づき", "sourceTitle": "この芽はだれ？｜ガーデンうさぎの観察日記", "sourceUrl": "https://note.com/hanabanaflowers/n/ndf17f63f6bb1", "tags": ["気づき", "観察", "直感"], "mood": "小さな違和感がある日"}, {"id": "Q033", "rabbit": "ガーデンうさぎ", "quote": "わからなくても、しばらく見守ってみる。", "theme": "保留", "sourceTitle": "この芽はだれ？｜ガーデンうさぎの観察日記", "sourceUrl": "https://note.com/hanabanaflowers/n/ndf17f63f6bb1", "tags": ["見守る", "保留", "観察"], "mood": "すぐ答えを出したくなる日"}, {"id": "Q034", "rabbit": "ガーデンうさぎ", "quote": "変化は、小さいほど見落としやすい。", "theme": "小さな変化", "sourceTitle": "📖 この世界の住人図鑑｜編みぐるみの世界観", "sourceUrl": "https://note.com/hanabanaflowers/n/nc96fafa66676", "tags": ["変化", "観察", "庭"], "mood": "忙しい日"}, {"id": "Q035", "rabbit": "ガーデンうさぎ", "quote": "育てることは、待つことでもある。", "theme": "育てる", "sourceTitle": "② 庭師の「ガーデンうさぎ」", "sourceUrl": "https://note.com/hanabanaflowers/n/n27cb3e975b48", "tags": ["育てる", "待つ", "時間"], "mood": "焦る日"}, {"id": "Q036", "rabbit": "ガーデンうさぎ", "quote": "今日の庭は、昨日の庭とは少し違う。", "theme": "季節", "sourceTitle": "春の庭で生まれた「ガーデンうさぎ」の記録｜４月１７日", "sourceUrl": "https://note.com/hanabanaflowers/n/n2d27ab4b7086", "tags": ["季節", "変化", "庭"], "mood": "マンネリの日"}, {"id": "Q037", "rabbit": "ガーデンうさぎ", "quote": "気になった葉っぱや光を、少し眺めてみる。", "theme": "五感", "sourceTitle": "春の庭で生まれた「ガーデンうさぎ」の記録｜４月１７日", "sourceUrl": "https://note.com/hanabanaflowers/n/n2d27ab4b7086", "tags": ["葉", "光", "観察"], "mood": "気持ちを切り替えたい日"}, {"id": "Q038", "rabbit": "ガーデンうさぎ", "quote": "うまく育たない日も、記録しておこう。", "theme": "記録", "sourceTitle": "切り花ニゲラの観察日記 [結果] 。", "sourceUrl": "https://note.com/hanabanaflowers/n/n6679604946e4", "tags": ["記録", "失敗", "学び"], "mood": "失敗した日"}, {"id": "Q039", "rabbit": "ガーデンうさぎ", "quote": "答えより、変化を見つける。", "theme": "観察", "sourceTitle": "📖 この世界の住人図鑑｜編みぐるみの世界観", "sourceUrl": "https://note.com/hanabanaflowers/n/nc96fafa66676", "tags": ["変化", "観察", "成長"], "mood": "結論を急ぐ日"}, {"id": "Q040", "rabbit": "ガーデンうさぎ", "quote": "今日も、育っている途中。", "theme": "途中", "sourceTitle": "② 庭師の「ガーデンうさぎ」", "sourceUrl": "https://note.com/hanabanaflowers/n/n27cb3e975b48", "tags": ["途中", "成長", "やさしさ"], "mood": "自分を急かしている日"}, {"id": "Q041", "rabbit": "シェフうさぎ", "quote": "旬を、いただく。", "theme": "季節を味わう", "sourceTitle": "⑤ 季節の料理人「シェフうさぎ」", "sourceUrl": "https://note.com/hanabanaflowers/n/nb9dcbdb4e2b6", "tags": ["旬", "季節", "食"], "mood": "季節を感じたい日"}, {"id": "Q042", "rabbit": "シェフうさぎ", "quote": "自然の色や香り、そのままの味わいを大切に。", "theme": "五感", "sourceTitle": "⑤ 季節の料理人「シェフうさぎ」", "sourceUrl": "https://note.com/hanabanaflowers/n/nb9dcbdb4e2b6", "tags": ["香り", "味", "自然"], "mood": "丁寧に過ごしたい日"}, {"id": "Q043", "rabbit": "シェフうさぎ", "quote": "少しずつ、季節をいただこう。", "theme": "季節", "sourceTitle": "⑤ 季節の料理人「シェフうさぎ」", "sourceUrl": "https://note.com/hanabanaflowers/n/nb9dcbdb4e2b6", "tags": ["季節", "食", "ゆっくり"], "mood": "忙しい日"}, {"id": "Q044", "rabbit": "シェフうさぎ", "quote": "疲れた日は、体が喜ぶものを作ろう。", "theme": "セルフケア", "sourceTitle": "野菜たっぷりのスープ ｜シェフの手しごと", "sourceUrl": "https://note.com/hanabanaflowers/n/na6f5fef37aae", "tags": ["回復", "食事", "セルフケア"], "mood": "疲れた日"}, {"id": "Q045", "rabbit": "シェフうさぎ", "quote": "ゆっくり食べて、ゆるり休む。", "theme": "休息", "sourceTitle": "野菜たっぷりのスープ ｜シェフの手しごと", "sourceUrl": "https://note.com/hanabanaflowers/n/na6f5fef37aae", "tags": ["食べる", "休む", "回復"], "mood": "休みたい日"}, {"id": "Q046", "rabbit": "シェフうさぎ", "quote": "回復する一日を味わうのもいい。", "theme": "回復", "sourceTitle": "野菜たっぷりのスープ ｜シェフの手しごと", "sourceUrl": "https://note.com/hanabanaflowers/n/na6f5fef37aae", "tags": ["回復", "休息", "味わう"], "mood": "頑張れない日"}, {"id": "Q047", "rabbit": "シェフうさぎ", "quote": "シンプルな味が、ほっとする日もある。", "theme": "シンプル", "sourceTitle": "野菜たっぷりのスープ ｜シェフの手しごと", "sourceUrl": "https://note.com/hanabanaflowers/n/na6f5fef37aae", "tags": ["シンプル", "食", "安心"], "mood": "刺激に疲れた日"}, {"id": "Q048", "rabbit": "シェフうさぎ", "quote": "小さな材料でも、ちゃんと一品になる。", "theme": "工夫", "sourceTitle": "りんごのコンポート ｜シェフうさぎの手づくり", "sourceUrl": "https://note.com/hanabanaflowers/n/nace3e58b10af", "tags": ["工夫", "料理", "小さなもの"], "mood": "材料が少ない日"}, {"id": "Q049", "rabbit": "シェフうさぎ", "quote": "自然に育ったものは、なんだか特別。", "theme": "自然の恵み", "sourceTitle": "りんごのコンポート ｜シェフうさぎの手づくり", "sourceUrl": "https://note.com/hanabanaflowers/n/nace3e58b10af", "tags": ["自然", "旬", "感謝"], "mood": "豊かさを感じたい日"}, {"id": "Q050", "rabbit": "シェフうさぎ", "quote": "いい香りがしたら、少し立ち止まろう。", "theme": "香り", "sourceTitle": "りんごのコンポート ｜シェフうさぎの手づくり", "sourceUrl": "https://note.com/hanabanaflowers/n/nace3e58b10af", "tags": ["香り", "五感", "料理"], "mood": "気持ちを切り替えたい日"}, {"id": "Q051", "rabbit": "シェフうさぎ", "quote": "今日は何をつくろうか。", "theme": "創造", "sourceTitle": "春を味わう ｜ガーデンうさぎの贈りもの", "sourceUrl": "https://note.com/hanabanaflowers/n/nf01d975d774d", "tags": ["料理", "創造", "今日"], "mood": "何か始めたい日"}, {"id": "Q052", "rabbit": "シェフうさぎ", "quote": "形をそのまま残すのも、ひとつの料理。", "theme": "素材を生かす", "sourceTitle": "春を味わう ｜ガーデンうさぎの贈りもの", "sourceUrl": "https://note.com/hanabanaflowers/n/nf01d975d774d", "tags": ["素材", "工夫", "料理"], "mood": "手を加えすぎそうな日"}, {"id": "Q053", "rabbit": "シェフうさぎ", "quote": "少しくずれたかたちも、季節らしい。", "theme": "不完全さ", "sourceTitle": "春を味わう ｜ガーデンうさぎの贈りもの", "sourceUrl": "https://note.com/hanabanaflowers/n/nf01d975d774d", "tags": ["不完全", "季節", "受容"], "mood": "完璧主義になった日"}, {"id": "Q054", "rabbit": "シェフうさぎ", "quote": "おいしいものは、五感で味わう。", "theme": "味わう", "sourceTitle": "うさぎたちと過ごす時間って、どんな感じ？", "sourceUrl": "https://note.com/hanabanaflowers/n/n81aec8389228", "tags": ["五感", "味わう", "食"], "mood": "急いで食べている日"}, {"id": "Q055", "rabbit": "シェフうさぎ", "quote": "食べることは、自分をいたわることでもある。", "theme": "いたわる", "sourceTitle": "📖 この世界の住人図鑑｜編みぐるみの世界観", "sourceUrl": "https://note.com/hanabanaflowers/n/nc96fafa66676", "tags": ["食", "いたわる", "暮らし"], "mood": "自分を後回しにした日"}, {"id": "Q056", "rabbit": "シェフうさぎ", "quote": "少しだけ手をかけると、いつものものが変わる。", "theme": "手しごと", "sourceTitle": "⑤ 季節の料理人「シェフうさぎ」", "sourceUrl": "https://note.com/hanabanaflowers/n/nb9dcbdb4e2b6", "tags": ["手しごと", "工夫", "食"], "mood": "日常を変えたい日"}, {"id": "Q057", "rabbit": "シェフうさぎ", "quote": "香りを楽しむところから、料理は始まっている。", "theme": "香り", "sourceTitle": "📖 この世界の住人図鑑｜編みぐるみの世界観", "sourceUrl": "https://note.com/hanabanaflowers/n/nc96fafa66676", "tags": ["香り", "料理", "五感"], "mood": "気分を上げたい日"}, {"id": "Q058", "rabbit": "シェフうさぎ", "quote": "今日は、ちゃんとお腹を満たそう。", "theme": "満たす", "sourceTitle": "野菜たっぷりのスープ ｜シェフの手しごと", "sourceUrl": "https://note.com/hanabanaflowers/n/na6f5fef37aae", "tags": ["食事", "満たす", "ケア"], "mood": "忙しすぎる日"}, {"id": "Q059", "rabbit": "シェフうさぎ", "quote": "小さな旬を、見逃さない。", "theme": "旬", "sourceTitle": "⑤ 季節の料理人「シェフうさぎ」", "sourceUrl": "https://note.com/hanabanaflowers/n/nb9dcbdb4e2b6", "tags": ["旬", "気づき", "季節"], "mood": "季節の変わり目"}, {"id": "Q060", "rabbit": "シェフうさぎ", "quote": "作って、食べて、休む。それで十分な日もある。", "theme": "十分", "sourceTitle": "野菜たっぷりのスープ ｜シェフの手しごと", "sourceUrl": "https://note.com/hanabanaflowers/n/na6f5fef37aae", "tags": ["十分", "休む", "食"], "mood": "何もできなかった気がする日"}, {"id": "Q061", "rabbit": "ナチュラルうさぎ", "quote": "何かを変えようとしなくても、呼吸はやわらかくなる。", "theme": "呼吸", "sourceTitle": "③自然ガイドの「ナチュラルうさぎ」", "sourceUrl": "https://note.com/hanabanaflowers/n/naa8d35b1ce2a", "tags": ["呼吸", "自然", "ゆるめる"], "mood": "力が入っている日"}, {"id": "Q062", "rabbit": "ナチュラルうさぎ", "quote": "何も足さなくても、そのままで満ちているのかもしれない。", "theme": "そのまま", "sourceTitle": "③自然ガイドの「ナチュラルうさぎ」", "sourceUrl": "https://note.com/hanabanaflowers/n/naa8d35b1ce2a", "tags": ["そのまま", "充足", "癒し"], "mood": "足りない気がする日"}, {"id": "Q063", "rabbit": "ナチュラルうさぎ", "quote": "まだ、わからない。それが、いい。", "theme": "わからなさ", "sourceTitle": "「ナチュラルうさぎの活動きろく」", "sourceUrl": "https://note.com/hanabanaflowers/n/ne4263aff46e0", "tags": ["未知", "受容", "ゆるり"], "mood": "答えが出ない日"}, {"id": "Q064", "rabbit": "ナチュラルうさぎ", "quote": "新しいときだけが、美しいわけじゃない。", "theme": "変化の美しさ", "sourceTitle": "「ナチュラルうさぎの活動きろく」", "sourceUrl": "https://note.com/hanabanaflowers/n/ne4263aff46e0", "tags": ["美しさ", "変化", "花"], "mood": "変化が怖い日"}, {"id": "Q065", "rabbit": "ナチュラルうさぎ", "quote": "力をゆるめていくかたちにも、静かな美しさがある。", "theme": "ゆるめる", "sourceTitle": "「ナチュラルうさぎの活動きろく」", "sourceUrl": "https://note.com/hanabanaflowers/n/ne4263aff46e0", "tags": ["ゆるめる", "美しさ", "花"], "mood": "緊張している日"}, {"id": "Q066", "rabbit": "ナチュラルうさぎ", "quote": "のんびりと、プロセスを味わおう。", "theme": "プロセス", "sourceTitle": "「ナチュラルうさぎの活動きろく」", "sourceUrl": "https://note.com/hanabanaflowers/n/ne4263aff46e0", "tags": ["プロセス", "ゆっくり", "瞑想"], "mood": "結果を急ぐ日"}, {"id": "Q067", "rabbit": "ナチュラルうさぎ", "quote": "今日はこのまま。", "theme": "そのまま", "sourceTitle": "「ナチュラルうさぎの活動きろく」", "sourceUrl": "https://note.com/hanabanaflowers/n/ne4263aff46e0", "tags": ["そのまま", "休む", "今"], "mood": "何もしたくない日"}, {"id": "Q068", "rabbit": "ナチュラルうさぎ", "quote": "少しだけ残して、また使うのもいい。", "theme": "余白", "sourceTitle": "インクを長持ちさせる保存方法", "sourceUrl": "https://note.com/hanabanaflowers/n/n6b9a2a1314ce", "tags": ["余白", "保存", "ゆるり"], "mood": "全部やり切ろうとする日"}, {"id": "Q069", "rabbit": "ナチュラルうさぎ", "quote": "『いま』の時間を味わう。", "theme": "今ここ", "sourceTitle": "インクを長持ちさせる保存方法", "sourceUrl": "https://note.com/hanabanaflowers/n/n6b9a2a1314ce", "tags": ["今ここ", "時間", "五感"], "mood": "先のことが不安な日"}, {"id": "Q070", "rabbit": "ナチュラルうさぎ", "quote": "使いたいときに、やさしく戻ればいい。", "theme": "戻る", "sourceTitle": "インクを長持ちさせる保存方法", "sourceUrl": "https://note.com/hanabanaflowers/n/n6b9a2a1314ce", "tags": ["戻る", "やさしさ", "休息"], "mood": "再開したい日"}, {"id": "Q071", "rabbit": "ナチュラルうさぎ", "quote": "心や体が喜んでいるか、ちょっと感じてみる。", "theme": "身体感覚", "sourceTitle": "花曼荼羅で整える｜ナチュラルうさぎの癒しの時間", "sourceUrl": "https://note.com/hanabanaflowers/n/n6bf167eb2c78", "tags": ["心", "体", "感覚"], "mood": "自分の気持ちがわからない日"}, {"id": "Q072", "rabbit": "ナチュラルうさぎ", "quote": "完成したら、しばらくそのまま。", "theme": "余韻", "sourceTitle": "花曼荼羅で整える｜ナチュラルうさぎの癒しの時間", "sourceUrl": "https://note.com/hanabanaflowers/n/n6bf167eb2c78", "tags": ["余韻", "休む", "花"], "mood": "すぐ次へ行きたくなる日"}, {"id": "Q073", "rabbit": "ナチュラルうさぎ", "quote": "お片付けも、癒しの時間になる。", "theme": "整える", "sourceTitle": "花曼荼羅で整える｜ナチュラルうさぎの癒しの時間", "sourceUrl": "https://note.com/hanabanaflowers/n/n6bf167eb2c78", "tags": ["片付け", "癒し", "整える"], "mood": "部屋や心を整えたい日"}, {"id": "Q074", "rabbit": "ナチュラルうさぎ", "quote": "自然の中では、もとの自分に戻っていく感じがする。", "theme": "自然", "sourceTitle": "③自然ガイドの「ナチュラルうさぎ」", "sourceUrl": "https://note.com/hanabanaflowers/n/naa8d35b1ce2a", "tags": ["自然", "自分", "呼吸"], "mood": "自分を見失った日"}, {"id": "Q075", "rabbit": "ナチュラルうさぎ", "quote": "がんばりすぎていることに、あとから気づく日もある。", "theme": "気づき", "sourceTitle": "③自然ガイドの「ナチュラルうさぎ」", "sourceUrl": "https://note.com/hanabanaflowers/n/naa8d35b1ce2a", "tags": ["頑張りすぎ", "気づき", "休む"], "mood": "疲労を感じる日"}, {"id": "Q076", "rabbit": "ナチュラルうさぎ", "quote": "手を動かすうちに、心がほどけることもある。", "theme": "手しごと", "sourceTitle": "③自然ガイドの「ナチュラルうさぎ」", "sourceUrl": "https://note.com/hanabanaflowers/n/naa8d35b1ce2a", "tags": ["手しごと", "癒し", "心"], "mood": "考えすぎの日"}, {"id": "Q077", "rabbit": "ナチュラルうさぎ", "quote": "終わりに近づく花にも、ちゃんと時間がある。", "theme": "終わり", "sourceTitle": "「ナチュラルうさぎの活動きろく」", "sourceUrl": "https://note.com/hanabanaflowers/n/ne4263aff46e0", "tags": ["終わり", "花", "受容"], "mood": "何かを手放す日"}, {"id": "Q078", "rabbit": "ナチュラルうさぎ", "quote": "今日は、やさしい手触りをひとつ探そう。", "theme": "五感", "sourceTitle": "「ナチュラルうさぎの活動きろく」", "sourceUrl": "https://note.com/hanabanaflowers/n/ne4263aff46e0", "tags": ["触覚", "五感", "癒し"], "mood": "落ち着きたい日"}, {"id": "Q079", "rabbit": "ナチュラルうさぎ", "quote": "静かな時間は、何もしない時間とは違う。", "theme": "静けさ", "sourceTitle": "📖 この世界の住人図鑑｜編みぐるみの世界観", "sourceUrl": "https://note.com/hanabanaflowers/n/nc96fafa66676", "tags": ["静けさ", "時間", "気配"], "mood": "休むことに罪悪感がある日"}, {"id": "Q080", "rabbit": "ナチュラルうさぎ", "quote": "自分のペースに戻る時間を、少しだけ。", "theme": "自分のペース", "sourceTitle": "③自然ガイドの「ナチュラルうさぎ」", "sourceUrl": "https://note.com/hanabanaflowers/n/naa8d35b1ce2a", "tags": ["ペース", "休息", "自然"], "mood": "急かされている日"}, {"id": "Q081", "rabbit": "TABIうさぎ", "quote": "気になる場所へ、ふらりと出かけてみる。", "theme": "好奇心", "sourceTitle": "④ 小さな旅人「TABI うさぎ」", "sourceUrl": "https://note.com/hanabanaflowers/n/n21c0a88387a7", "tags": ["旅", "好奇心", "ふらり"], "mood": "気分転換したい日"}, {"id": "Q082", "rabbit": "TABIうさぎ", "quote": "同じ景色も、時間が変われば少し違って見える。", "theme": "視点", "sourceTitle": "④ 小さな旅人「TABI うさぎ」", "sourceUrl": "https://note.com/hanabanaflowers/n/n21c0a88387a7", "tags": ["景色", "時間", "発見"], "mood": "マンネリの日"}, {"id": "Q083", "rabbit": "TABIうさぎ", "quote": "小さな発見を、そっと集めよう。", "theme": "発見", "sourceTitle": "④ 小さな旅人「TABI うさぎ」", "sourceUrl": "https://note.com/hanabanaflowers/n/n21c0a88387a7", "tags": ["発見", "旅", "好奇心"], "mood": "何か面白いことがほしい日"}, {"id": "Q084", "rabbit": "TABIうさぎ", "quote": "間違ってた。まあ、次の発見が増えた。", "theme": "間違いを楽しむ", "sourceTitle": "蝶？ 蛾？｜TABIうさぎの発見", "sourceUrl": "https://note.com/hanabanaflowers/n/n56dff2e9449a", "tags": ["間違い", "発見", "学び"], "mood": "間違えて落ち込んだ日"}, {"id": "Q085", "rabbit": "TABIうさぎ", "quote": "自信があっても、違うことはある。", "theme": "柔軟さ", "sourceTitle": "蝶？ 蛾？｜TABIうさぎの発見", "sourceUrl": "https://note.com/hanabanaflowers/n/n56dff2e9449a", "tags": ["柔軟", "学び", "好奇心"], "mood": "思い込みに気づいた日"}, {"id": "Q086", "rabbit": "TABIうさぎ", "quote": "知らなかったことを知ると、景色が少し広がる。", "theme": "学び", "sourceTitle": "蝶？ 蛾？｜TABIうさぎの発見", "sourceUrl": "https://note.com/hanabanaflowers/n/n56dff2e9449a", "tags": ["学び", "発見", "世界"], "mood": "新しい刺激がほしい日"}, {"id": "Q087", "rabbit": "TABIうさぎ", "quote": "誰かに教えてもらう旅も、いい。", "theme": "共有", "sourceTitle": "蝶？ 蛾？｜TABIうさぎの発見", "sourceUrl": "https://note.com/hanabanaflowers/n/n56dff2e9449a", "tags": ["共有", "学び", "旅"], "mood": "人と話したい日"}, {"id": "Q088", "rabbit": "TABIうさぎ", "quote": "なんかワクワクする。その道を行ってみよう。", "theme": "ワクワク", "sourceTitle": "Ardgillan Castle & Gardens | TABI うさぎのおでかけ", "sourceUrl": "https://note.com/hanabanaflowers/n/n06ad7611ab46", "tags": ["ワクワク", "道", "旅"], "mood": "選択に迷う日"}, {"id": "Q089", "rabbit": "TABIうさぎ", "quote": "ちょっと止まって、景色を見よう。", "theme": "立ち止まる", "sourceTitle": "Ardgillan Castle & Gardens | TABI うさぎのおでかけ", "sourceUrl": "https://note.com/hanabanaflowers/n/n06ad7611ab46", "tags": ["景色", "立ち止まる", "旅"], "mood": "急いでいる日"}, {"id": "Q090", "rabbit": "TABIうさぎ", "quote": "わからないものは、調べてみればいい。", "theme": "好奇心", "sourceTitle": "Ardgillan Castle & Gardens | TABI うさぎのおでかけ", "sourceUrl": "https://note.com/hanabanaflowers/n/n06ad7611ab46", "tags": ["調べる", "好奇心", "発見"], "mood": "疑問がある日"}, {"id": "Q091", "rabbit": "TABIうさぎ", "quote": "少し混ざってたかも。それも旅の途中。", "theme": "間違い", "sourceTitle": "Ardgillan Castle & Gardens | TABI うさぎのおでかけ", "sourceUrl": "https://note.com/hanabanaflowers/n/n06ad7611ab46", "tags": ["間違い", "旅", "学び"], "mood": "恥ずかしい失敗をした日"}, {"id": "Q092", "rabbit": "TABIうさぎ", "quote": "途中でベンチに座るのも、旅のうち。", "theme": "休憩", "sourceTitle": "Ardgillan Castle & Gardens | TABI うさぎのおでかけ", "sourceUrl": "https://note.com/hanabanaflowers/n/n06ad7611ab46", "tags": ["休憩", "旅", "ゆるり"], "mood": "歩き疲れた日"}, {"id": "Q093", "rabbit": "TABIうさぎ", "quote": "また行きたい場所があるって、ちょっと嬉しい。", "theme": "余韻", "sourceTitle": "Ardgillan Castle & Gardens | TABI うさぎのおでかけ", "sourceUrl": "https://note.com/hanabanaflowers/n/n06ad7611ab46", "tags": ["また行きたい", "旅", "余韻"], "mood": "楽しみがほしい日"}, {"id": "Q094", "rabbit": "TABIうさぎ", "quote": "予定になかった景色は、サプライズ。", "theme": "偶然", "sourceTitle": "お庭とはちみつ。｜TABIうさぎのおでかけ", "sourceUrl": "https://note.com/hanabanaflowers/n/nd0f1a62de74b", "tags": ["偶然", "発見", "旅"], "mood": "予定外のことが起きた日"}, {"id": "Q095", "rabbit": "TABIうさぎ", "quote": "写真と記憶が少し違っても、それも思い出。", "theme": "思い出", "sourceTitle": "お庭とはちみつ。｜TABIうさぎのおでかけ", "sourceUrl": "https://note.com/hanabanaflowers/n/nd0f1a62de74b", "tags": ["思い出", "写真", "受容"], "mood": "記録にこだわる日"}, {"id": "Q096", "rabbit": "TABIうさぎ", "quote": "まっ、いっか。で進める旅もある。", "theme": "軽やかさ", "sourceTitle": "お庭とはちみつ。｜TABIうさぎのおでかけ", "sourceUrl": "https://note.com/hanabanaflowers/n/nd0f1a62de74b", "tags": ["軽やか", "旅", "受容"], "mood": "細かいことが気になる日"}, {"id": "Q097", "rabbit": "TABIうさぎ", "quote": "面白いことは、意外と近くにある。", "theme": "発見", "sourceTitle": "うさぎたちと過ごす時間って、どんな感じ？", "sourceUrl": "https://note.com/hanabanaflowers/n/n81aec8389228", "tags": ["面白い", "発見", "日常"], "mood": "退屈な日"}, {"id": "Q098", "rabbit": "TABIうさぎ", "quote": "遠くまで行かなくても、散歩は小さな旅。", "theme": "日常の旅", "sourceTitle": "④ 小さな旅人「TABI うさぎ」", "sourceUrl": "https://note.com/hanabanaflowers/n/n21c0a88387a7", "tags": ["散歩", "旅", "日常"], "mood": "外に出たい日"}, {"id": "Q099", "rabbit": "TABIうさぎ", "quote": "知らないものに出会ったら、まず見てみよう。", "theme": "好奇心", "sourceTitle": "📖 この世界の住人図鑑｜編みぐるみの世界観", "sourceUrl": "https://note.com/hanabanaflowers/n/nc96fafa66676", "tags": ["好奇心", "出会い", "発見"], "mood": "新しいことが怖い日"}, {"id": "Q100", "rabbit": "TABIうさぎ", "quote": "今日の小さな発見を、誰かに話してみよう。", "theme": "共有", "sourceTitle": "📖 この世界の住人図鑑｜編みぐるみの世界観", "sourceUrl": "https://note.com/hanabanaflowers/n/nc96fafa66676", "tags": ["共有", "発見", "会話"], "mood": "嬉しいことがあった日"}];
+const RABBITS = {"ハナうさぎ":{"sub":"花・美しさ・余白"},"ガーデンうさぎ":{"sub":"育つ・待つ・観察"},"シェフうさぎ":{"sub":"季節・食べる・味わう"},"ナチュラルうさぎ":{"sub":"ゆるめる・休む・整える"},"TABIうさぎ":{"sub":"旅・発見・好奇心"}};
+
+let lastIndex = -1;
+const card = document.getElementById("card");
+const before = document.getElementById("before");
+const result = document.getElementById("result");
+
+function randomIndex() {
+  if (QUOTES.length <= 1) return 0;
+  let i;
+  do {
+    i = Math.floor(Math.random() * QUOTES.length);
+  } while (i === lastIndex);
+  lastIndex = i;
+  return i;
+}
+
+function drawQuote() {
+  card.classList.add("changing");
+
+  window.setTimeout(() => {
+    const item = QUOTES[randomIndex()];
+    const meta = RABBITS[item.rabbit] || { sub: "" };
+
+    document.getElementById("rabbitName").textContent = item.rabbit;
+    document.getElementById("rabbitSub").textContent = meta.sub;
+    document.getElementById("quoteText").textContent = "「" + item.quote + "」";
+    document.getElementById("themeText").textContent = item.theme;
+    document.getElementById("sourceLink").href = item.sourceUrl;
+    document.getElementById("sourceTitle").textContent = item.sourceTitle;
+
+    before.classList.add("hidden");
+    result.classList.remove("hidden");
+
+    requestAnimationFrame(() => card.classList.remove("changing"));
+  }, 220);
+}
+
+document.getElementById("drawBtn").addEventListener("click", drawQuote);
+document.getElementById("againBtn").addEventListener("click", drawQuote);
+</script>
+</body>
+</html>
